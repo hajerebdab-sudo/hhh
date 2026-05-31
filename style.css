@@ -1,0 +1,848 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+header {
+    background-color: whitesmoke;
+    width: 100%;
+    position: relative;
+    top: 0; /* لضمان ثباته في الأعلى تماماً */
+    z-index: 999;
+    display: flex;
+    justify-content: space-between; /* توزيع العناصر الثلاثة */
+    align-items: center;
+    padding: 15px 80px; 
+}
+
+.logo {
+    text-decoration: none;
+    color: black;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.8em;
+    flex: 1; /* تأخذ مساحة جهة اليسار */
+}
+
+.navigation {
+    flex: 2; /* تأخذ المساحة الكبرى في الوسط */
+    text-align: center;
+}
+
+.navigation a {
+    color: black;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 0 15px;
+    transition: 0.4s; /* نعومة عند تمرير الماوس */
+}
+
+/* التعديل الصحيح للـ Hover */
+.navigation a:hover {
+    color: #d4b483;
+
+}
+
+.icons {
+    flex: 1; /* تأخذ مساحة جهة اليمين تعادل مساحة اللوجو */
+    display: flex;
+    justify-content: flex-end; /* تدفع الأيقونات لليمين */
+    gap: 20px; /* المسافة بين البحث والسلة */
+}
+
+.icons a {
+    color: black;
+    font-size: 1.2em;
+    text-decoration: none;
+}
+.icons a:hover { 
+     color: #d4b483;
+}
+
+/* القسم */
+.hero{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* الفيديو */
+.hero-video{
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* الطبقة السوداء */
+.overlay{
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.45);
+}
+
+/* النص */
+.hero-content{
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    color: rgb(218, 216, 216);
+}
+
+.hero-content span{
+    letter-spacing: 5px;
+    font-size: 14px;
+    color: #d4b483;
+}
+
+.hero-content h2{
+    font-size: 5em;
+    margin: 20px 0;
+}
+
+.hero-content p{
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* الزر */
+.hero-content a{
+    padding: 14px 40px;
+
+    background: white;
+    color: black;
+
+    text-decoration: none;
+
+    border-radius: 40px;
+
+    transition: 0.4s;
+}
+
+.hero-content a:hover{
+    background: #d4b483;
+}
+   
+
+/* القسم كامل */
+.products-section{
+    padding: 120px 10%;
+    background: linear-gradient(to bottom, #f8f6f3, #ffffff);
+}
+
+/* العنوان */
+.section-title{
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-title span{
+    color: #b48a5a;
+    letter-spacing: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.section-title h2{
+    font-size: 4em;
+    color: #111;
+    margin: 15px 0;
+}
+
+.section-title p{
+    color: #c39e40;
+    font-size: 1.1em;
+}
+
+/* الشبكة */
+.products-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 40px;
+}
+
+/* الكرت */
+.product-card{
+    background: rgba(255,255,255,0.7);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.5s;
+
+    position: relative;
+}
+
+/* hover */
+.product-card:hover{
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* الصورة */
+.product-img{
+    position: relative;
+
+    width: 100%;
+    height: 350px;
+
+    overflow: hidden;
+}
+
+/* الصور */
+.product-img img{
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.6s;
+}
+
+/* الصورة الثانية */
+.hover-img{
+    opacity: 0;
+}
+
+/* تغيير الصورة */
+.product-card:hover .hover-img{
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.product-card:hover .main-img{
+    opacity: 0;
+}
+
+/* طبقة الايقونات */
+.product-overlay{
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    opacity: 0;
+
+    transform: translateY(-10px);
+
+    transition: 0.4s;
+}
+
+/* ظهورها */
+.product-card:hover .product-overlay{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* الايقونات */
+.icon-btn{
+    width: 48px;
+    height: 48px;
+
+    background: rgba(255,255,255,0.85);
+
+    border-radius: 14px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+
+    color: black;
+
+    font-size: 18px;
+
+    transition: 0.4s;
+}
+
+/* hover */
+.icon-btn:hover{
+    background: black;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* المعلومات */
+.product-info{
+    padding: 25px;
+    text-align: center;
+}
+
+/* الاسم */
+.product-info h3{
+    font-size: 1.3em;
+    color: #111;
+    margin-bottom: 10px;
+}
+
+/* السعر */
+.price{
+    color: #b48a5a;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+ 
+/* القسم */
+.about-section{
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 120px 10%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 80px;
+
+    background: linear-gradient(to right,#f8f6f3,#ffffff);
+
+    overflow: hidden;
+}
+
+/* الصورة */
+.about-image{
+    flex: 1;
+}
+
+/* صندوق الصورة */
+.image-box{
+    position: relative;
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    transition: 0.5s;
+}
+
+/* الصورة */
+.image-box img{
+    width: 85%;
+    height: 500px;
+
+    object-fit: cover;
+
+    transition: 0.6s;
+}
+
+/* hover */
+.image-box:hover img{
+    transform: scale(1.05);
+}
+
+/* النص */
+.about-content{
+    flex: 1;
+}
+
+/* النص الصغير */
+.about-content span{
+    color: #b48a5a;
+
+    letter-spacing: 4px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+/* العنوان */
+.about-content h2{
+    font-size: 4em;
+
+    color: #111;
+
+    margin: 20px 0;
+}
+
+/* الفقرة */
+.about-content p{
+    color: #666;
+
+    line-height: 1.9;
+
+    font-size: 1.1em;
+
+    margin-bottom: 35px;
+}
+
+/* الاحصائيات */
+.about-stats{
+    display: flex;
+
+    gap: 30px;
+
+    margin-bottom: 40px;
+}
+
+/* كل عنصر */
+.stat-box h3{
+    font-size: 2em;
+
+    color: #111;
+}
+
+.stat-box p{
+    font-size: 1em;
+
+    color: #888;
+}
+
+/* الزر */
+.about-btn{
+    display: inline-block;
+
+    padding: 15px 40px;
+
+    background: #b48a5a;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 50px;
+
+    transition: 0.4s;
+}
+
+/* hover */
+.about-btn:hover{
+    background: #b48a5a;
+
+    transform: translateY(-5px);
+}
+/* القسم */
+.customers-section{
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 120px 10%;
+
+    background: linear-gradient(to bottom,#ffffff,#f8f6f3);
+}
+
+/* الحاوية */
+.customers-container{
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+
+    gap: 35px;
+}
+
+/* الكرت */
+.customer-card{
+    background: white;
+
+    padding: 40px 30px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    transition: 0.5s;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* hover */
+.customer-card:hover{
+    transform: translateY(-10px);
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* صورة العميل */
+.customer-card img{
+    width: 100px;
+    height: 100px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    margin-bottom: 20px;
+
+    border: 4px solid #b48a5a;
+}
+
+/* الاسم */
+.customer-card h3{
+    font-size: 1.3em;
+
+    color: #111;
+
+    margin-bottom: 10px;
+}
+
+/* النجوم */
+.stars{
+    color: #b48a5a;
+
+    font-size: 1.2em;
+
+    margin-bottom: 20px;
+}
+
+/* النص */
+.customer-card p{
+    color: #666;
+
+    line-height: 1.8;
+}
+/* الفوتر */
+.footer{
+    background: #111;
+
+    color: white;
+
+    padding: 80px 10%;
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+    gap: 50px;
+}
+
+/* العناوين */
+.footer h2,
+.footer h3{
+    margin-bottom: 20px;
+
+    color: #b48a5a;
+}
+
+/* النص */
+.footer p{
+    color: #ccc;
+
+    line-height: 1.8;
+}
+
+/* الروابط */
+.footer-links a{
+    display: block;
+
+    color: #ccc;
+
+    text-decoration: none;
+
+    margin-bottom: 12px;
+
+    transition: 0.4s;
+}
+
+/* hover */
+.footer-links a:hover{
+    color: #b48a5a;
+
+    transform: translateX(5px);
+}
+
+/* الايقونات */
+.social-icons{
+    display: flex;
+
+    gap: 15px;
+}
+
+/* كل ايقونة */
+.social-icons a{
+    width: 45px;
+    height: 45px;
+
+    background: #222;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 18px;
+
+    transition: 0.4s;
+}
+
+/* hover */
+.social-icons a:hover{
+    background: #b48a5a;
+
+    transform: translateY(-5px);
+}
+
+/* الحقوق */
+.footer-bottom{
+    background: black;
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: #888;
+}
+
+/* الخلفية السوداء */
+.account-popup{
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(0,0,0,0.5);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: 0.4s;
+
+    z-index: 999;
+}
+
+/* عند الفتح */
+.account-popup.active{
+    opacity: 1;
+
+    visibility: visible;
+}
+
+/* الصندوق */
+.popup-box{
+    width: 380px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    animation: popup 0.4s ease;
+}
+
+/* الانيميشن */
+@keyframes popup{
+
+    from{
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* العنوان */
+.popup-box h2{
+    text-align: center;
+
+    color: #111;
+
+    margin-bottom: 10px;
+}
+
+/* الحقول */
+.popup-box input{
+    padding: 14px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 15px;
+}
+
+/* الزر */
+.popup-box button{
+    padding: 14px;
+
+    border: none;
+
+    background: #b48a5a;
+
+    color: white;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.4s;
+}
+
+/* hover */
+.popup-box button:hover{
+    background: black;
+}
+
+/* زر الإغلاق */
+.close-btn{
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    color: #999;
+}
+
+.close-btn:hover{
+    color: black;
+}
+/* ================= MOBILE ================= */
+@media (max-width:768px){
+
+header{
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:2rem;
+}
+
+.navigation{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    flex:2;
+}
+
+.navigation a{
+    font-size:14px;
+    padding:5px;
+}
+
+.icons{
+    display:flex;
+    gap:12px;
+}
+
+.icons a{
+    font-size:18px;
+}
+
+    /* القسم الاول */
+    .main{
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 120px 20px;
+    }
+
+    .main h2{
+        font-size: 2em;
+    }
+
+    .main p{
+        font-size: 15px;
+    }
+
+    /* المنتجات */
+    .products-grid{
+        grid-template-columns: 1fr;
+    }
+
+    /* الكرت */
+    .product-card{
+        margin: auto;
+
+        width: 95%;
+    }
+
+    /* الصور */
+    .product-img{
+        height: 240px;
+    }
+
+    /* about */
+    .about-container{
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 40px;
+    }
+
+    .about-image img{
+        width: 100%;
+    }
+
+    /* العملاء */
+    .customers-container{
+        grid-template-columns: 1fr;
+    }
+
+    /* الفوتر */
+    .footer{
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+}
